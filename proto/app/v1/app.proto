@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+// 公開済みの共有 proto (buf.build/test-org-sugar2456/sharing) を参照するサンプル。
+package app.v1;
+
+// BSR 上の共有モジュールを import して利用する。
+import "example/sharing/v1/sharing.proto";
+
+// Notification は共有 proto の Greeting を埋め込んで使う。
+message Notification {
+  // 共有モジュールで定義された Greeting を再利用。
+  example.sharing.v1.Greeting greeting = 1;
+  // 通知先のユーザー ID。
+  string user_id = 2;
+}
